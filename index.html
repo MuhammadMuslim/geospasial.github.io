@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Portal Praktikum Geospasial: QGIS Jarak Jauh</title>
+<meta name="claude:search" content="Portal belajar mata kuliah Geospasial untuk praktikum QGIS jarak jauh. Berisi alur belajar empat langkah: video pengantar data geospasial, unduh dan instal QGIS, membuka peta shapefile, dan modul layouting peta. Tampilan bergaya peta topografi dengan penanda progres belajar.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDF1EC; --surface:#FFFFFF; --ink:#12302B; --muted:#4D6560; --line:#C5D2CB;
+  --deep:#0E4A46; --deep-ink:#F2F7F4; --accent:#C8651B; --accent-ink:#FFFFFF; --done:#2F7D4F;
+  --contour:#B9CCC2;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0F1D1B; --surface:#162826; --ink:#E4EFEA; --muted:#9DB5AD; --line:#2B423E;
+    --deep:#0A2F2C; --deep-ink:#E4EFEA; --accent:#EE8C47; --accent-ink:#1A0E05; --done:#62C28A; --contour:#1F3733;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0F1D1B; --surface:#162826; --ink:#E4EFEA; --muted:#9DB5AD; --line:#2B423E;
+  --deep:#0A2F2C; --deep-ink:#E4EFEA; --accent:#EE8C47; --accent-ink:#1A0E05; --done:#62C28A; --contour:#1F3733;
+  color-scheme:dark;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.6}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,"Times New Roman",serif;line-height:1.15;margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.hero{background:var(--deep);color:var(--deep-ink);position:relative;overflow:hidden}
+.hero svg{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .in{position:relative;max-width:1040px;margin:0 auto;padding:56px 24px 48px}
+.hero p.k{margin:0 0 14px;font-weight:600;font-size:.95rem;opacity:.85}
+.hero h1{font-size:clamp(2.1rem,6vw,3.7rem);font-weight:800;letter-spacing:-.02em;max-width:16ch}
+.hero p.d{max-width:52ch;margin:18px 0 28px;font-size:1.05rem;opacity:.92}
+.prog{max-width:420px}
+.prog .lbl{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:8px}
+.bar{height:10px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .35s}
+.wrap{max-width:1040px;margin:0 auto;padding:32px 24px 64px;display:grid;grid-template-columns:220px 1fr;gap:40px}
+nav.toc{position:sticky;top:calc(16px + env(safe-area-inset-top,0px));align-self:start}
+nav.toc h2{font-size:1rem;margin-bottom:10px}
+nav.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid var(--line)}
+nav.toc a{display:block;padding:7px 0 7px 14px;margin-left:-2px;border-left:2px solid transparent;text-decoration:none;color:var(--muted);font-size:.95rem}
+nav.toc a:hover{color:var(--ink)}
+nav.toc a.done{color:var(--done);border-left-color:var(--done)}
+.steps{display:grid;gap:22px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:26px 26px 22px;position:relative}
+.step.done{border-color:var(--done)}
+.step h2{font-size:1.45rem;margin-bottom:8px}
+.step .n{display:inline-block;font-family:"Bricolage Grotesque",Georgia,serif;font-weight:800;color:var(--accent);margin-right:6px}
+.step p{margin:0 0 14px;color:var(--muted);max-width:62ch}
+.vid{display:block;width:100%;max-width:720px;aspect-ratio:16/9;border:0;border-radius:6px;background:#000;margin:0 0 16px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--accent);min-height:44px}
+.btn.p{background:var(--accent);color:var(--accent-ink)}
+.btn.s{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.chk{display:flex;align-items:center;gap:10px;cursor:pointer;font-weight:500;padding-top:14px;border-top:1px dashed var(--line);margin:0}
+.chk input{width:22px;height:22px;accent-color:var(--done);margin:0}
+.note{background:var(--bg);border-left:4px solid var(--accent);padding:12px 16px;border-radius:0 6px 6px 0;font-size:.95rem;margin:0 0 16px;color:var(--ink)}
+.note b{font-weight:600}
+.ext{display:grid;gap:6px;margin:0 0 16px;padding:0;list-style:none}
+.ext li{display:flex;gap:10px;align-items:baseline;font-size:.95rem;color:var(--muted)}
+.ext code{font-family:ui-monospace,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);padding:1px 7px;border-radius:4px;color:var(--ink);font-size:.9rem}
+.tips{margin-top:34px;padding:24px 26px;background:var(--deep);color:var(--deep-ink);border-radius:6px}
+.tips h2{font-size:1.25rem;margin-bottom:10px}
+.tips ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.done-msg{display:none;margin-top:22px;padding:18px 22px;border:2px solid var(--done);border-radius:6px;font-weight:600;color:var(--done)}
+.done-msg.show{display:block}
+footer{max-width:1040px;margin:0 auto;padding:0 24px 40px;color:var(--muted);font-size:.9rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+footer button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;padding:0}
+@media (max-width:780px){
+  .wrap{grid-template-columns:1fr;gap:22px;padding-top:22px}
+  nav.toc{position:static}
+  nav.toc ol{display:flex;flex-wrap:wrap;gap:0 16px;border-left:0}
+  nav.toc a{border-left:0;padding-left:0;margin-left:0}
+  .hero .in{padding:40px 20px 36px}
+  .step{padding:20px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="var(--contour)" stroke-width="1.6">
+    <path d="M-20 330C140 280 230 360 380 300S620 190 760 240 940 150 1040 190"/>
+    <path d="M-20 290C130 240 240 320 380 262S620 150 760 200 940 110 1040 150"/>
+    <path d="M-20 250C120 200 250 280 380 224S620 110 760 160 940 70 1040 110"/>
+    <path d="M-20 210C110 160 260 240 380 186S620 70 760 120 940 30 1040 70"/>
+    <path d="M-20 170C100 120 270 200 380 148S620 30 760 80 940-10 1040 30"/>
+    <path d="M-20 370C150 320 220 400 380 338S620 230 760 280 940 190 1040 230"/>
+  </svg>
+  <div class="in">
+    <p class="k">Mata kuliah Geospasial · Praktikum jarak jauh</p>
+    <h1>Praktikum QGIS dari rumah</h1>
+    <p class="d">Ikuti empat langkah berikut secara berurutan: pahami data geospasial, pasang QGIS, buka peta shapefile, lalu susun layout peta.</p>
+    <div class="prog" role="group" aria-label="Progres belajar">
+      <div class="lbl"><span>Progres belajar</span><span id="pt">0 dari 4 selesai</span></div>
+      <div class="bar"><i id="pb"></i></div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <nav class="toc" aria-label="Daftar langkah">
+    <h2>Alur belajar</h2>
+    <ol>
+      <li><a href="#s1" data-n="1">1. Pengantar data geospasial</a></li>
+      <li><a href="#s2" data-n="2">2. Instal QGIS</a></li>
+      <li><a href="#s3" data-n="3">3. Buka peta shapefile</a></li>
+      <li><a href="#s4" data-n="4">4. Layouting peta</a></li>
+    </ol>
+  </nav>
+
+  <div>
+    <div class="steps">
+      <section class="step" id="s1" data-n="1">
+        <h2><span class="n">1</span>Pengantar data geospasial</h2>
+        <p>Kenali jenis dan karakteristik data geospasial sebelum mulai praktik. Tonton videonya sampai selesai.</p>
+        <iframe class="vid" src="https://www.youtube-nocookie.com/embed/5xM6OEbOzh8" title="Video pengantar data geospasial" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <div class="acts">
+          <a class="btn p" href="https://www.youtube.com/watch?v=5xM6OEbOzh8" target="_blank" rel="noopener">Buka di YouTube</a>
+        </div>
+        <label class="chk"><input type="checkbox" data-n="1"> Saya sudah menonton video ini</label>
+      </section>
+
+      <section class="step" id="s2" data-n="2">
+        <h2><span class="n">2</span>Instal QGIS</h2>
+        <p>Unduh master aplikasi QGIS, lalu ikuti video untuk proses instalasinya di laptop Anda.</p>
+        <iframe class="vid" src="https://www.youtube-nocookie.com/embed/nVwage6ojEQ" title="Video instalasi QGIS" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <div class="acts">
+          <a class="btn p" href="https://s.id/Qgis214" target="_blank" rel="noopener">Unduh master QGIS</a>
+          <a class="btn s" href="https://www.youtube.com/watch?v=nVwage6ojEQ" target="_blank" rel="noopener">Buka video di YouTube</a>
+        </div>
+        <p class="note"><b>Sebelum lanjut:</b> pastikan QGIS bisa dibuka tanpa pesan galat. Jika gagal, ulangi langkah di video atau tanyakan ke dosen pengampu.</p>
+        <label class="chk"><input type="checkbox" data-n="2"> QGIS sudah terpasang dan bisa dibuka</label>
+      </section>
+
+      <section class="step" id="s3" data-n="3">
+        <h2><span class="n">3</span>Buka peta shapefile</h2>
+        <p>Pelajari cara memasukkan data vektor berformat shapefile ke dalam QGIS.</p>
+        <iframe class="vid" src="https://www.youtube-nocookie.com/embed/vUi_fjvw1u4" title="Video membuka peta shapefile" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+        <div class="acts">
+          <a class="btn p" href="https://www.youtube.com/watch?v=vUi_fjvw1u4" target="_blank" rel="noopener">Buka di YouTube</a>
+        </div>
+        <p class="note"><b>Catatan:</b> satu shapefile terdiri dari beberapa berkas. Simpan semuanya dalam satu folder, jangan hanya menyalin satu berkas.</p>
+        <ul class="ext" aria-label="Berkas penyusun shapefile">
+          <li><code>.shp</code> bentuk geometri</li>
+          <li><code>.shx</code> indeks geometri</li>
+          <li><code>.dbf</code> tabel atribut</li>
+          <li><code>.prj</code> sistem koordinat</li>
+        </ul>
+        <label class="chk"><input type="checkbox" data-n="3"> Saya berhasil membuka peta shapefile di QGIS</label>
+      </section>
+
+      <section class="step" id="s4" data-n="4">
+        <h2><span class="n">4</span>Layouting peta</h2>
+        <p>Unduh aset praktik dan modul layouting, lalu susun peta lengkap dengan judul, legenda, skala, dan arah utara.</p>
+        <div class="acts">
+          <a class="btn p" href="https://s.id/layoutingqgis" target="_blank" rel="noopener">Buka aset dan modul layouting</a>
+        </div>
+        <label class="chk"><input type="checkbox" data-n="4"> Saya sudah mengikuti modul layouting</label>
+      </section>
+    </div>
+
+    <p class="done-msg" id="dm" role="status">Semua langkah selesai. Kerja bagus! Lanjutkan sesuai arahan tugas dari dosen pengampu.</p>
+
+    <aside class="tips">
+      <h2>Tips praktikum jarak jauh</h2>
+      <ul>
+        <li>Siapkan satu folder khusus untuk semua data dan hasil praktik.</li>
+        <li>Simpan proyek QGIS (<code>.qgz</code>) secara berkala agar pekerjaan tidak hilang.</li>
+        <li>Catat kendala beserta tangkapan layar pesan galat sebelum bertanya ke dosen.</li>
+      </ul>
+    </aside>
+  </div>
+</main>
+
+<footer>
+  <span>Portal belajar mata kuliah Geospasial</span>
+  <button type="button" id="rs">Atur ulang progres</button>
+</footer>
+
+<script>
+(function(){
+  var KEY="qgis-praktikum-progres", state={};
+  try{var raw=localStorage.getItem(KEY); if(raw) state=JSON.parse(raw)||{};}catch(e){state={};}
+  var boxes=[].slice.call(document.querySelectorAll('.chk input'));
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  function render(){
+    var c=0;
+    boxes.forEach(function(b){
+      var n=b.dataset.n, on=!!state[n]; b.checked=on; if(on)c++;
+      document.getElementById('s'+n).classList.toggle('done',on);
+      document.querySelector('nav.toc a[data-n="'+n+'"]').classList.toggle('done',on);
+    });
+    document.getElementById('pt').textContent=c+' dari 4 selesai';
+    document.getElementById('pb').style.width=(c/4*100)+'%';
+    document.getElementById('dm').classList.toggle('show',c===4);
+  }
+  boxes.forEach(function(b){b.addEventListener('change',function(){state[b.dataset.n]=b.checked;save();render();});});
+  document.getElementById('rs').addEventListener('click',function(){state={};save();render();});
+  render();
+})();
+</script>
+</body>
+</html>
